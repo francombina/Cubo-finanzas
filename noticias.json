@@ -1,25 +1,25 @@
 {
-    "fecha": "27/11/2026 16:52 hs",
+    "fecha": "28/11/2026 15:46 hs",
     "noticias": [
         {
-            "titulo": "Reforma del BCRA: ¿qué cambia con la nueva Carta Orgánica que aprobó el Congreso?",
-            "descripcion": "Dólar & BCRA • Fuente: Ambito"
+            "titulo": "BCRA volvió a comprar dólares, pero no acumuló porque se los vendió al Tesoro en noviembre",
+            "descripcion": "Dólar & BCRA • Fuente: El Cronista"
         },
         {
-            "titulo": "El riesgo país se desploma más del 10% y logra perforar el piso de los 1.000 puntos",
-            "descripcion": "Mercados Locales • Fuente: Ambito"
+            "titulo": "Dos bancos de Wall Street apuestan a los bonos argentinos para 2027 y ya tienen su lista de elegidos",
+            "descripcion": "Mercados Locales • Fuente: El Cronista"
         },
         {
-            "titulo": "Bolivia accede a un segundo desembolso del FMI por 212 millones de dólares",
+            "titulo": "Un banco público bajó las tasas de sus préstamos personales: en cuánto queda la cuota para un crédito de $2 millones",
             "descripcion": "Macro & Finanzas • Fuente: Infobae"
         },
         {
-            "titulo": "Por qué Wall Street felicita a la Argentina pero “no pone un dólar”, según Fausto Spotorno",
-            "descripcion": "Wall Street • Fuente: El Cronista"
+            "titulo": "IA: las ganancias récord ya no alcanzan y Wall Street empieza a pasar la cuenta",
+            "descripcion": "Wall Street • Fuente: Ambito"
         },
         {
-            "titulo": "Lo que no se sabe de la guerra entre el Banco Central y la AGN por el oro argentino",
-            "descripcion": "Energía & Cripto • Fuente: Ambito"
+            "titulo": "El norte de Vaca Muerta, la nueva apuesta de YPF: qué hay en la zona y cuánto petróleo puede producir",
+            "descripcion": "Energía & Cripto • Fuente: El Cronista"
         }
     ]
 }
