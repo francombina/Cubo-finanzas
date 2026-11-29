@@ -1,25 +1,25 @@
 {
-    "fecha": "28/11/2026 15:46 hs",
+    "fecha": "29/11/2026 16:05 hs",
     "noticias": [
         {
-            "titulo": "BCRA volvió a comprar dólares, pero no acumuló porque se los vendió al Tesoro en noviembre",
+            "titulo": "Dólar blue hoy: a cuánto cotiza este domingo 29 de noviembre con el MEP y el CCL",
             "descripcion": "Dólar & BCRA • Fuente: El Cronista"
         },
         {
-            "titulo": "Dos bancos de Wall Street apuestan a los bonos argentinos para 2027 y ya tienen su lista de elegidos",
-            "descripcion": "Mercados Locales • Fuente: El Cronista"
+            "titulo": "Bonos en dólares anticipan default muy agresivo si Milei no gana en 2027",
+            "descripcion": "Mercados Locales • Fuente: iProfesional"
         },
         {
-            "titulo": "Un banco público bajó las tasas de sus préstamos personales: en cuánto queda la cuota para un crédito de $2 millones",
+            "titulo": "Argentina quedó fuera del top 100 de proyección de crecimiento económico en 2026 del FMI",
             "descripcion": "Macro & Finanzas • Fuente: Infobae"
         },
         {
-            "titulo": "IA: las ganancias récord ya no alcanzan y Wall Street empieza a pasar la cuenta",
-            "descripcion": "Wall Street • Fuente: Ambito"
+            "titulo": "Un terremoto de magnitud 5 sacudió el sur de California sin reportes de daños importantes",
+            "descripcion": "Wall Street • Fuente: El Cronista"
         },
         {
-            "titulo": "El norte de Vaca Muerta, la nueva apuesta de YPF: qué hay en la zona y cuánto petróleo puede producir",
-            "descripcion": "Energía & Cripto • Fuente: El Cronista"
+            "titulo": "YPF anunciará la mayor inversión de la historia argentina: desembolsará casi u$s15.000 millones en los primeros dos años",
+            "descripcion": "Energía & Cripto • Fuente: Ambito"
         }
     ]
 }
