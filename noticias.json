@@ -1,25 +1,25 @@
 {
-    "fecha": "29/11/2026 16:05 hs",
+    "fecha": "30/11/2026 20:58 hs",
     "noticias": [
         {
-            "titulo": "Dólar blue hoy: a cuánto cotiza este domingo 29 de noviembre con el MEP y el CCL",
-            "descripcion": "Dólar & BCRA • Fuente: El Cronista"
+            "titulo": "Dólar hoy: a cuánto cerró este lunes 30 de noviembre",
+            "descripcion": "Dólar & BCRA • Fuente: Ambito"
         },
         {
-            "titulo": "Bonos en dólares anticipan default muy agresivo si Milei no gana en 2027",
-            "descripcion": "Mercados Locales • Fuente: iProfesional"
+            "titulo": "El riesgo país trepó 22% y el MSCI Merval se hundió 13% en noviembre entre dudas locales y volatilidad global",
+            "descripcion": "Mercados Locales • Fuente: Ambito"
         },
         {
-            "titulo": "Argentina quedó fuera del top 100 de proyección de crecimiento económico en 2026 del FMI",
+            "titulo": "El FMI tratará la tercera revisión del acuerdo con la Argentina para destrabar un desembolso de USD 900 millones",
             "descripcion": "Macro & Finanzas • Fuente: Infobae"
         },
         {
-            "titulo": "Un terremoto de magnitud 5 sacudió el sur de California sin reportes de daños importantes",
+            "titulo": "¿Puede Wall Street convertir el rebote en un nuevo récord antes de fin de año?",
             "descripcion": "Wall Street • Fuente: El Cronista"
         },
         {
-            "titulo": "YPF anunciará la mayor inversión de la historia argentina: desembolsará casi u$s15.000 millones en los primeros dos años",
-            "descripcion": "Energía & Cripto • Fuente: Ambito"
+            "titulo": "Zapatillas YPF, lágrimas y un “cugino” italiano: el backstage de la firma del mayor proyecto de inversión de Argentina",
+            "descripcion": "Energía & Cripto • Fuente: El Cronista"
         }
     ]
 }
