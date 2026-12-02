@@ -1,25 +1,25 @@
 {
-    "fecha": "30/11/2026 20:58 hs",
+    "fecha": "02/12/2026 05:40 hs",
     "noticias": [
         {
-            "titulo": "Dólar hoy: a cuánto cerró este lunes 30 de noviembre",
+            "titulo": "Dólar: un gurú de Wall Street advirtió sobre el riesgo de una crisis cambiaria en Argentina",
             "descripcion": "Dólar & BCRA • Fuente: Ambito"
         },
         {
-            "titulo": "El riesgo país trepó 22% y el MSCI Merval se hundió 13% en noviembre entre dudas locales y volatilidad global",
-            "descripcion": "Mercados Locales • Fuente: Ambito"
+            "titulo": "Riesgo país: los tres escenarios esperados, ¿llega la revancha para dólar, bonos y acciones?",
+            "descripcion": "Mercados Locales • Fuente: El Cronista"
         },
         {
-            "titulo": "El FMI tratará la tercera revisión del acuerdo con la Argentina para destrabar un desembolso de USD 900 millones",
+            "titulo": "El 'premier' chino pide al FMI y al BM acelerar reformas y repartir capital ante riesgos",
             "descripcion": "Macro & Finanzas • Fuente: Infobae"
         },
         {
-            "titulo": "¿Puede Wall Street convertir el rebote en un nuevo récord antes de fin de año?",
+            "titulo": "Furor por YPF en Wall Street: cuatro titanes ven subas de hasta 92% tras el megaproyecto GNL",
             "descripcion": "Wall Street • Fuente: El Cronista"
         },
         {
-            "titulo": "Zapatillas YPF, lágrimas y un “cugino” italiano: el backstage de la firma del mayor proyecto de inversión de Argentina",
-            "descripcion": "Energía & Cripto • Fuente: El Cronista"
+            "titulo": "Oro del Banco Central: senadores ampliaron la denuncia contra Milei, Caputo y Bausili tras el informe de la AGN",
+            "descripcion": "Energía & Cripto • Fuente: Ambito"
         }
     ]
 }
