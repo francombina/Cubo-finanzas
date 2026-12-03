@@ -1,25 +1,25 @@
 {
-    "fecha": "02/12/2026 05:40 hs",
+    "fecha": "03/12/2026 10:13 hs",
     "noticias": [
         {
-            "titulo": "Dólar: un gurú de Wall Street advirtió sobre el riesgo de una crisis cambiaria en Argentina",
-            "descripcion": "Dólar & BCRA • Fuente: Ambito"
+            "titulo": "Vuelve la brecha del dólar: las tres operaciones del BCRA para marcar el rumbo cambiario",
+            "descripcion": "Dólar & BCRA • Fuente: El Cronista"
         },
         {
-            "titulo": "Riesgo país: los tres escenarios esperados, ¿llega la revancha para dólar, bonos y acciones?",
+            "titulo": "Hasta 78% de potencial: qué acciones recomienda Goldman Sachs en la carrera de los robots",
             "descripcion": "Mercados Locales • Fuente: El Cronista"
         },
         {
-            "titulo": "El 'premier' chino pide al FMI y al BM acelerar reformas y repartir capital ante riesgos",
+            "titulo": "Honduras firma el último compromiso con el FMI para acceder a $120 millones y prepara un nuevo acuerdo económico",
             "descripcion": "Macro & Finanzas • Fuente: Infobae"
         },
         {
-            "titulo": "Furor por YPF en Wall Street: cuatro titanes ven subas de hasta 92% tras el megaproyecto GNL",
-            "descripcion": "Wall Street • Fuente: El Cronista"
+            "titulo": "Diálogos de Wall Street: se afianza el rebote del mercado, pero la Fed amenaza con aguar la fiesta",
+            "descripcion": "Wall Street • Fuente: Ambito"
         },
         {
-            "titulo": "Oro del Banco Central: senadores ampliaron la denuncia contra Milei, Caputo y Bausili tras el informe de la AGN",
-            "descripcion": "Energía & Cripto • Fuente: Ambito"
+            "titulo": "YPF consiguió financiamiento récord de 12 bancos internacionales y suma fondos para Argentina LNG",
+            "descripcion": "Energía & Cripto • Fuente: El Cronista"
         }
     ]
 }
