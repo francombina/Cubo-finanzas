@@ -1,24 +1,24 @@
 {
-    "fecha": "03/12/2026 10:13 hs",
+    "fecha": "04/12/2026 16:39 hs",
     "noticias": [
         {
-            "titulo": "Vuelve la brecha del dólar: las tres operaciones del BCRA para marcar el rumbo cambiario",
-            "descripcion": "Dólar & BCRA • Fuente: El Cronista"
+            "titulo": "Lo que se dice en las mesas: el desafiante dilema que enfrenta el BCRA en 2027",
+            "descripcion": "Dólar & BCRA • Fuente: Ambito"
         },
         {
-            "titulo": "Hasta 78% de potencial: qué acciones recomienda Goldman Sachs en la carrera de los robots",
-            "descripcion": "Mercados Locales • Fuente: El Cronista"
+            "titulo": "El riesgo país vuelve a ceder y toca mínimos de dos semanas, mientras los ADRs rebotan casi 10% en Wall Street",
+            "descripcion": "Mercados Locales • Fuente: Ambito"
         },
         {
-            "titulo": "Honduras firma el último compromiso con el FMI para acceder a $120 millones y prepara un nuevo acuerdo económico",
+            "titulo": "Credicorp Capital prevé otra suba de tasas del BCRP, ¿hasta cuándo?",
             "descripcion": "Macro & Finanzas • Fuente: Infobae"
         },
         {
-            "titulo": "Diálogos de Wall Street: se afianza el rebote del mercado, pero la Fed amenaza con aguar la fiesta",
+            "titulo": "Cayó el empleo en EEUU y sorprendió al mercado, pero no cambian las expectativas de suba de tasas de la Fed",
             "descripcion": "Wall Street • Fuente: Ambito"
         },
         {
-            "titulo": "YPF consiguió financiamiento récord de 12 bancos internacionales y suma fondos para Argentina LNG",
+            "titulo": "El oro se volvió impredecible: las viejas reglas del mercado ya no funcionan",
             "descripcion": "Energía & Cripto • Fuente: El Cronista"
         }
     ]
