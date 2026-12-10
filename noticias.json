@@ -1,25 +1,25 @@
 {
-    "fecha": "08/12/2026 19:17 hs",
+    "fecha": "09/12/2026 22:23 hs",
     "noticias": [
         {
-            "titulo": "El oro perdió brillo y pone bajo presión las reservas del BCRA: qué hacen los inversores",
-            "descripcion": "Dólar & BCRA • Fuente: El Cronista"
+            "titulo": "El Gobierno promulgó la reforma de la Carta Orgánica del BCRA: qué cambia en las reservas y el financiamiento al Tesoro",
+            "descripcion": "Dólar & BCRA • Fuente: Ambito"
         },
         {
-            "titulo": "Javier Milei anticipó una posible recompra de bonos: \"Desaparecería el riesgo país\"",
-            "descripcion": "Mercados Locales • Fuente: Ambito"
+            "titulo": "Heredé una empresa: qué pasa con las acciones, cómo se reparten y qué ocurre si los herederos no se ponen de acuerdo",
+            "descripcion": "Mercados Locales • Fuente: El Cronista"
         },
         {
-            "titulo": "Tasas en 2027: ¿qué proyectan los analistas de 50 consultoras y por qué miran con atención a octubre?",
-            "descripcion": "Macro & Finanzas • Fuente: El Cronista"
+            "titulo": "La Fed subió las tasas: cómo impacta en la Argentina el endurecimiento de la política monetaria de EEUU",
+            "descripcion": "Macro & Finanzas • Fuente: Infobae"
         },
         {
-            "titulo": "Wall Street avanza de la mano de las tecnológicas y en vísperas de la reunión de la Fed",
+            "titulo": "La Fed volvió a subir las tasas, alertó por la persistencia de la inflación y anticipó más aumentos para 2027",
             "descripcion": "Wall Street • Fuente: Ambito"
         },
         {
-            "titulo": "Cuenta regresiva del VMOS: últimos pasos clave para que arranque el megaoleoducto de Vaca Muerta",
-            "descripcion": "Energía & Cripto • Fuente: Bloomberg Línea"
+            "titulo": "Argentina LNG de YPF: el backstage del proyecto “cuasi imposible” que promete cambiar la economía argentina",
+            "descripcion": "Energía & Cripto • Fuente: El Cronista"
         }
     ]
 }
