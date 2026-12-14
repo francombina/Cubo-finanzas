@@ -918,7 +918,7 @@
                                 </label>
                                 <label class="flex items-center gap-2 bg-cubo-sky/10 px-2.5 py-1.5 rounded-lg border border-cubo-sky/25 cursor-pointer col-span-2">
                                     <input type="checkbox" id="chk-story-mav" onchange="actualizarVisibilidadActivos()" class="accent-cubo-sky">
-                                    <span class="text-cubo-sky font-medium text-xs">Tasas Descuento Cheques MAV (PyME)</span>
+                                    <span class="text-cubo-sky font-medium text-xs">ECHEQ Avalados por Plazo (MAV)</span>
                                 </label>
                             </div>
                         </div>
@@ -1073,12 +1073,12 @@
                                     </div>
                                 </div>
 
-                                <!-- Bloque MAV PyME en Story (Opcional) -->
+                                <!-- Bloque ECHEQ Avalados (SGR) por Plazo en Story -->
                                 <div id="story-box-mav" class="hidden bg-[#1E1E22]/95 border border-[#38BDF8]/30 p-2 rounded-lg num-tabular">
                                     <div class="flex justify-between items-center border-b border-[#2C2C32] pb-1 mb-1">
                                         <span class="text-[8px] font-bold text-[#38BDF8] uppercase tracking-wider flex items-center gap-1">
                                             <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-                                            Tasas Descuento Cheques MAV
+                                            ECHEQ Avalados (SGR) · MAV
                                         </span>
                                         <span id="story-mav-fecha" class="text-[7px] font-mono text-[#A1A1AA]">TNA Pond.</span>
                                     </div>
@@ -1375,23 +1375,31 @@
                 `).join('');
             }
 
-            // Actualizar tarjeta MAV en el Generador de Historias 9:16
+            // Actualizar bloque ECHEQ Avalados (SGR) por plazo en Generador de Historias 9:16
             const storyFecha = document.getElementById('story-mav-fecha');
             if (storyFecha) storyFecha.innerText = `${mavData.fecha} · TNA`;
 
             const storyRows = document.getElementById('story-mav-rows');
             if (storyRows) {
-                const tramosDestacados = [
-                    mavData.tramosEcheq.find(t => t.segmento === "Avalado" && t.tramo === "31-60d"),
-                    mavData.tramosEcheq.find(t => t.segmento === "Avalado" && t.tramo === "61-90d"),
-                    mavData.tramosEcheq.find(t => t.segmento === "No Garantizado" && t.tramo === "0-30d"),
-                    mavData.tramosEcheq.find(t => t.segmento === "No Garantizado" && t.tramo === "31-60d")
-                ].filter(Boolean);
+                const ordenPlazos = ["0-30d", "31-60d", "61-90d", "91-120d", "121-180d", "+180d"];
+                const avaladosPorPlazo = mavData.tramosEcheq
+                    .filter(t => String(t.segmento).trim().toLowerCase() === "avalado")
+                    .sort((a, b) => {
+                        const ia = ordenPlazos.indexOf(a.tramo);
+                        const ib = ordenPlazos.indexOf(b.tramo);
+                        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+                    });
 
-                storyRows.innerHTML = tramosDestacados.map(t => {
-                    const labelCorto = t.segmento === "Avalado" ? `SGR ${t.tramo}` : `NoGar ${t.tramo}`;
-                    return `<div class="flex justify-between items-center"><span class="text-[#A1A1AA]">${labelCorto}</span><span class="font-bold text-[#4ADE80]">${fmtNum(t.tna, 1)}%</span></div>`;
-                }).join('');
+                if (avaladosPorPlazo.length > 0) {
+                    storyRows.innerHTML = avaladosPorPlazo.map(t => `
+                        <div class="flex justify-between items-center">
+                            <span class="text-[#A1A1AA] font-mono">${t.tramo}</span>
+                            <span class="font-bold text-[#4ADE80]">${fmtNum(t.tna, 1)}%</span>
+                        </div>
+                    `).join('');
+                } else {
+                    storyRows.innerHTML = `<div class="col-span-2 text-[#A1A1AA] text-center">Sin operaciones Avaladas</div>`;
+                }
             }
         }
 
