@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Francisco Combina — Monitor de Mercado & Historias</title>
+    <title>Francisco Combina — Monitor de Mercado, PyME & Historias</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: DM Sans & Roboto Mono -->
@@ -82,7 +82,7 @@
                     </div>
                     <div>
                         <h1 class="text-base font-bold tracking-tight text-white">FRANCISCO COMBINA</h1>
-                        <p class="text-xs text-cubo-muted">Monitor de Mercado, Fundamentales & Historias</p>
+                        <p class="text-xs text-cubo-muted">Monitor de Mercado, Fundamentales, PyME & Historias</p>
                     </div>
                 </div>
                 
@@ -114,6 +114,11 @@
                     <span>Fundamentales EE.UU.</span>
                     <span id="nav-badge-tickers" class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-cubo-bg/60 text-cubo-sky border border-cubo-sky/20">34</span>
                 </button>
+                <button id="nav-tab-pyme" onclick="cambiarSeccion('pyme')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-2 shrink-0 text-cubo-muted hover:text-white hover:bg-cubo-elevated">
+                    <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+                    <span>Financiamiento PyME</span>
+                    <span class="text-[10px] font-mono px-1.5 py-0.2 rounded bg-cubo-green/10 text-cubo-green border border-cubo-green/20">MAV</span>
+                </button>
                 <button id="nav-tab-noticias" onclick="cambiarSeccion('noticias')" class="px-3.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-2 shrink-0 text-cubo-muted hover:text-white hover:bg-cubo-elevated">
                     <i data-lucide="newspaper" class="w-3.5 h-3.5"></i>
                     <span>Noticias de Mercado</span>
@@ -142,7 +147,7 @@
                 <button onclick="toggleConfigPanel()" class="text-cubo-muted hover:text-white text-xs font-medium px-2 py-1 rounded hover:bg-cubo-elevated">Cerrar ✕</button>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
                 <div>
                     <label class="block font-medium text-cubo-muted mb-1">Hoja "Datos" (Principal)</label>
                     <input type="text" id="cfg-sheet-url" class="w-full border border-cubo-border p-2 rounded-lg bg-cubo-bg text-cubo-sky font-mono text-[11px] focus:outline-none focus:border-cubo-sky">
@@ -159,14 +164,13 @@
                     <label class="block font-medium text-cubo-muted mb-1">Hoja "Tickers" (Universo EE.UU.)</label>
                     <input type="text" id="cfg-tickers-url" class="w-full border border-cubo-border p-2 rounded-lg bg-cubo-bg text-cubo-sky font-mono text-[11px] focus:outline-none focus:border-cubo-sky">
                 </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-2 border-t border-cubo-border/60">
                 <div>
-                    <label class="block font-medium text-cubo-muted mb-1">API Key Financial Modeling Prep (Ruta `/stable/`)</label>
-                    <input type="password" id="cfg-fmp-key" placeholder="Opcional: API Key de FMP para refrescar múltiplos..." class="w-full border border-cubo-border p-2 rounded-lg bg-cubo-bg text-white font-mono text-[11px] focus:outline-none focus:border-cubo-sky">
+                    <label class="block font-medium text-cubo-muted mb-1">Hoja "MAV_PYME" (Descuento Cheques)</label>
+                    <input type="text" id="cfg-mav-url" class="w-full border border-cubo-border p-2 rounded-lg bg-cubo-bg text-cubo-green font-mono text-[11px] focus:outline-none focus:border-cubo-sky">
                 </div>
-                <div class="flex items-end justify-between gap-2">
-                    <p class="text-[11px] text-cubo-muted leading-snug">Si no ingresás API Key, el monitor utiliza la base fundamental local + precios en tiempo real de tu Google Sheet.</p>
+                <div>
+                    <label class="block font-medium text-cubo-muted mb-1">API Key Financial Modeling Prep (`/stable/`)</label>
+                    <input type="password" id="cfg-fmp-key" placeholder="Opcional: API Key de FMP..." class="w-full border border-cubo-border p-2 rounded-lg bg-cubo-bg text-white font-mono text-[11px] focus:outline-none focus:border-cubo-sky">
                 </div>
             </div>
 
@@ -350,27 +354,34 @@
             </section>
 
             <!-- Accesos Rápidos a las demás secciones -->
-            <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2">
                 <button onclick="cambiarSeccion('fundamentales')" class="bg-cubo-surface hover:bg-cubo-elevated border border-cubo-border hover:border-cubo-sky/40 p-4 rounded-xl text-left transition flex items-center justify-between group">
                     <div>
-                        <span class="text-xs font-semibold text-white group-hover:text-cubo-sky transition block">Explorar Screener Fundamental</span>
-                        <span class="text-[11px] text-cubo-muted">Múltiplos, márgenes y gráficos históricos</span>
+                        <span class="text-xs font-semibold text-white group-hover:text-cubo-sky transition block">Screener Fundamental</span>
+                        <span class="text-[11px] text-cubo-muted">Múltiplos, márgenes y gráficos</span>
                     </div>
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-cubo-sky"></i>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-cubo-sky shrink-0"></i>
+                </button>
+                <button onclick="cambiarSeccion('pyme')" class="bg-cubo-surface hover:bg-cubo-elevated border border-cubo-border hover:border-cubo-green/40 p-4 rounded-xl text-left transition flex items-center justify-between group">
+                    <div>
+                        <span class="text-xs font-semibold text-white group-hover:text-cubo-green transition block">Financiamiento PyME</span>
+                        <span class="text-[11px] text-cubo-muted">Tasas MAV de cheques y pagarés</span>
+                    </div>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-cubo-green shrink-0"></i>
                 </button>
                 <button onclick="cambiarSeccion('noticias')" class="bg-cubo-surface hover:bg-cubo-elevated border border-cubo-border hover:border-cubo-sky/40 p-4 rounded-xl text-left transition flex items-center justify-between group">
                     <div>
-                        <span class="text-xs font-semibold text-white group-hover:text-cubo-sky transition block">Ver Noticias de Mercado</span>
-                        <span class="text-[11px] text-cubo-muted">Cobertura Argentina & Wall Street sin clickbait</span>
+                        <span class="text-xs font-semibold text-white group-hover:text-cubo-sky transition block">Noticias de Mercado</span>
+                        <span class="text-[11px] text-cubo-muted">Argentina & Wall Street sin ruido</span>
                     </div>
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-cubo-sky"></i>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-cubo-sky shrink-0"></i>
                 </button>
                 <button onclick="cambiarSeccion('historias')" class="bg-cubo-surface hover:bg-cubo-elevated border border-cubo-border hover:border-cubo-sky/40 p-4 rounded-xl text-left transition flex items-center justify-between group">
                     <div>
                         <span class="text-xs font-semibold text-white group-hover:text-cubo-sky transition block">Armar Historia 9:16</span>
-                        <span class="text-[11px] text-cubo-muted">Descargar infografía PNG en alta calidad</span>
+                        <span class="text-[11px] text-cubo-muted">Descargar infografía PNG 3x</span>
                     </div>
-                    <i data-lucide="arrow-right" class="w-4 h-4 text-cubo-sky"></i>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-cubo-sky shrink-0"></i>
                 </button>
             </section>
         </div>
@@ -680,7 +691,131 @@
         </div>
 
         <!-- ============================================================== -->
-        <!-- VISTA 3: NOTICIAS DE MERCADO EN VIVO (AR & WALL STREET)        -->
+        <!-- VISTA 3: FINANCIAMIENTO PYME (TASAS MAV - ECHEQ / PAGARÉ / FCE) -->
+        <!-- ============================================================== -->
+        <div id="vista-pyme" class="hidden space-y-6 fade-in">
+            <section class="bg-cubo-surface rounded-xl border border-cubo-border p-5 space-y-5">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-cubo-border pb-4">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="w-1.5 h-4 bg-cubo-green rounded-full inline-block"></span>
+                            <h2 class="text-sm font-semibold text-white">Financiamiento PyME — Mercado Argentino de Valores (MAV)</h2>
+                            <span id="badge-mav-fecha" class="text-[10px] font-mono bg-cubo-green/10 text-cubo-green px-2.5 py-0.5 rounded border border-cubo-green/25">Rueda MAV</span>
+                        </div>
+                        <p class="text-xs text-cubo-muted mt-1">Tasas nominales anuales (TNA) ponderadas por monto negociado, plazos promedio de vida (PPV) y volúmenes por segmento.</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="select-mav-segmento" onchange="renderizarSeccionMAV()" class="bg-cubo-bg border border-cubo-border rounded-lg px-2.5 py-1.5 text-xs text-cubo-text focus:border-cubo-sky focus:outline-none">
+                            <option value="ALL">Todos los Segmentos</option>
+                            <option value="Avalado">Avalado (SGR)</option>
+                            <option value="No Garantizado">No Garantizado</option>
+                            <option value="Garantizado">Garantizado</option>
+                        </select>
+                        <button onclick="cambiarSeccion('historias')" class="flex items-center gap-1.5 bg-cubo-sky hover:bg-sky-300 text-zinc-950 px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+                            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Llevar a Historia 9:16
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPIs Principales de Rueda MAV -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 num-tabular">
+                    <div class="bg-cubo-bg p-4 rounded-xl border border-cubo-border">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-cubo-muted">Volumen Total Negociado (ARS)</span>
+                            <span class="text-[10px] font-mono text-cubo-sky bg-cubo-sky/10 px-1.5 py-0.5 rounded">MAV</span>
+                        </div>
+                        <div id="mav-kpi-volumen-ars" class="text-xl font-bold text-white">$21.884M</div>
+                        <div id="mav-kpi-ops" class="text-[11px] text-cubo-muted mt-1">100 subastas negociadas en pesos</div>
+                    </div>
+
+                    <div class="bg-cubo-bg p-4 rounded-xl border border-cubo-border border-l-2 border-l-cubo-green">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-cubo-muted">ECHEQ Avalado SGR (TNA)</span>
+                            <span class="text-[10px] font-mono text-cubo-green bg-cubo-green/10 px-1.5 py-0.5 rounded">SGR</span>
+                        </div>
+                        <div id="mav-kpi-avalado-tna" class="text-xl font-bold text-cubo-green">26,26%</div>
+                        <div id="mav-kpi-avalado-ppv" class="text-[11px] text-cubo-muted mt-1">Plazo prom: 83 días · $1.621M</div>
+                    </div>
+
+                    <div class="bg-cubo-bg p-4 rounded-xl border border-cubo-border">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-cubo-muted">ECHEQ No Garantizado (TNA)</span>
+                            <span class="text-[10px] font-mono text-cubo-sky bg-cubo-sky/10 px-1.5 py-0.5 rounded">Directo</span>
+                        </div>
+                        <div id="mav-kpi-nogar-tna" class="text-xl font-bold text-white">31,51%</div>
+                        <div id="mav-kpi-nogar-ppv" class="text-[11px] text-cubo-muted mt-1">Plazo prom: 35 días · $4.743M</div>
+                    </div>
+
+                    <div class="bg-cubo-bg p-4 rounded-xl border border-cubo-border">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs text-cubo-muted">Pagaré Bursátil (ARS / USD)</span>
+                            <span class="text-[10px] font-mono text-cubo-muted bg-cubo-surface px-1.5 py-0.5 rounded border border-cubo-border">Pagaré</span>
+                        </div>
+                        <div id="mav-kpi-pagare-tna" class="text-xl font-bold text-white">31,55% <span class="text-xs font-normal text-cubo-muted">ARS</span></div>
+                        <div id="mav-kpi-pagare-usd" class="text-[11px] text-cubo-sky mt-1">En USD: 3,75% TNA (44 d)</div>
+                    </div>
+                </div>
+
+                <!-- Tablas Detalladas: 1) Tramos ECHEQ ARS y 2) Resumen por Segmento e Instrumento -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    
+                    <!-- Tabla 1: Curva de Tasas ECHEQ en Pesos por Tramo de Plazo (7 cols) -->
+                    <div class="lg:col-span-7 bg-cubo-bg rounded-xl border border-cubo-border overflow-hidden">
+                        <div class="bg-cubo-elevated/60 px-4 py-3 border-b border-cubo-border flex justify-between items-center">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-cubo-green"></span>
+                                <h3 class="font-semibold text-xs text-white">Curva de Descuento ECHEQ ($) por Plazo y Segmento</h3>
+                            </div>
+                            <span class="text-[10px] font-mono text-cubo-muted">TNA Pond. por Monto</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs num-tabular">
+                                <thead class="bg-cubo-surface border-b border-cubo-border text-[10px] uppercase text-cubo-muted">
+                                    <tr>
+                                        <th class="py-2.5 px-3.5 font-semibold">Segmento</th>
+                                        <th class="py-2.5 px-3.5 font-semibold">Tramo</th>
+                                        <th class="py-2.5 px-3.5 font-semibold text-right">Plazo Prom.</th>
+                                        <th class="py-2.5 px-3.5 font-semibold text-right">Ops</th>
+                                        <th class="py-2.5 px-3.5 font-semibold text-right">Monto Operado</th>
+                                        <th class="py-2.5 px-3.5 font-semibold text-right">TNA Pond.</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-mav-tramos" class="divide-y divide-cubo-border/50 text-cubo-text"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tabla 2: Resumen General por Segmento, Instrumento y Moneda (5 cols) -->
+                    <div class="lg:col-span-5 bg-cubo-bg rounded-xl border border-cubo-border overflow-hidden">
+                        <div class="bg-cubo-elevated/60 px-4 py-3 border-b border-cubo-border flex justify-between items-center">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-cubo-sky"></span>
+                                <h3 class="font-semibold text-xs text-white">Resumen por Instrumento & Moneda</h3>
+                            </div>
+                            <span class="text-[10px] font-mono text-cubo-muted">Negociadas</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs num-tabular">
+                                <thead class="bg-cubo-surface border-b border-cubo-border text-[10px] uppercase text-cubo-muted">
+                                    <tr>
+                                        <th class="py-2.5 px-3 font-semibold">Segmento / Instr.</th>
+                                        <th class="py-2.5 px-3 font-semibold text-center">Mon.</th>
+                                        <th class="py-2.5 px-3 font-semibold text-right">Monto</th>
+                                        <th class="py-2.5 px-3 font-semibold text-right">TNA</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-mav-general" class="divide-y divide-cubo-border/50 text-cubo-text"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- VISTA 4: NOTICIAS DE MERCADO EN VIVO (AR & WALL STREET)        -->
         <!-- ============================================================== -->
         <div id="vista-noticias" class="hidden space-y-6 fade-in">
             <section class="bg-cubo-surface rounded-xl border border-cubo-border p-5 space-y-4">
@@ -707,7 +842,7 @@
         </div>
 
         <!-- ============================================================== -->
-        <!-- VISTA 4: GENERADOR DE INFOGRAFÍA PARA HISTORIAS (9:16)         -->
+        <!-- VISTA 5: GENERADOR DE INFOGRAFÍA PARA HISTORIAS (9:16)         -->
         <!-- ============================================================== -->
         <div id="vista-historias" class="hidden space-y-6 fade-in">
             <section class="bg-cubo-surface rounded-xl border border-cubo-border p-5 space-y-5">
@@ -737,7 +872,7 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-medium text-cubo-muted mb-2">Indicadores a incluir en la historia:</label>
+                            <label class="block text-xs font-medium text-cubo-muted mb-2">Indicadores de Mercado:</label>
                             <div class="grid grid-cols-2 gap-2 text-xs">
                                 <label class="flex items-center gap-2 bg-cubo-surface px-2.5 py-1.5 rounded-lg border border-cubo-border cursor-pointer hover:border-cubo-sky/50 transition">
                                     <input type="checkbox" id="chk-merval-usd" checked onchange="actualizarVisibilidadActivos()" class="accent-cubo-sky">
@@ -771,7 +906,7 @@
                         </div>
 
                         <div class="pt-1">
-                            <label class="block text-xs font-medium text-cubo-muted mb-2">Tablas de Acciones EE.UU.:</label>
+                            <label class="block text-xs font-medium text-cubo-muted mb-2">Módulos Adicionales (EE.UU. & PyME MAV):</label>
                             <div class="grid grid-cols-2 gap-2 text-xs">
                                 <label class="flex items-center gap-2 bg-cubo-green/10 px-2.5 py-1.5 rounded-lg border border-cubo-green/25 cursor-pointer">
                                     <input type="checkbox" id="chk-story-ganadores" checked onchange="actualizarVisibilidadActivos()" class="accent-cubo-green">
@@ -780,6 +915,10 @@
                                 <label class="flex items-center gap-2 bg-cubo-red/10 px-2.5 py-1.5 rounded-lg border border-cubo-red/25 cursor-pointer">
                                     <input type="checkbox" id="chk-story-perdedores" checked onchange="actualizarVisibilidadActivos()" class="accent-cubo-red">
                                     <span class="text-cubo-red font-medium text-xs">Top 3 Bajas</span>
+                                </label>
+                                <label class="flex items-center gap-2 bg-cubo-sky/10 px-2.5 py-1.5 rounded-lg border border-cubo-sky/25 cursor-pointer col-span-2">
+                                    <input type="checkbox" id="chk-story-mav" onchange="actualizarVisibilidadActivos()" class="accent-cubo-sky">
+                                    <span class="text-cubo-sky font-medium text-xs">Tasas Descuento Cheques MAV (PyME)</span>
                                 </label>
                             </div>
                         </div>
@@ -792,7 +931,7 @@
 
                     <!-- PREVISUALIZACIÓN DE LA HISTORIA 9:16 -->
                     <div class="lg:col-span-7 flex justify-center bg-cubo-bg p-6 rounded-xl border border-cubo-border overflow-x-auto">
-                        <div id="story-infographic" class="w-[330px] h-[500px] bg-[#141417] text-white p-4 rounded-2xl flex flex-col justify-between shadow-2xl relative overflow-hidden border border-[#2C2C32] select-none">
+                        <div id="story-infographic" class="w-[330px] min-h-[500px] bg-[#141417] text-white p-4 rounded-2xl flex flex-col justify-between shadow-2xl relative overflow-hidden border border-[#2C2C32] select-none gap-2.5">
                             
                             <!-- FONDO GEOMÉTRICO -->
                             <svg class="absolute -top-10 -right-10 w-52 h-52 text-[#38BDF8] opacity-[0.08] pointer-events-none" viewBox="0 0 200 200" fill="none">
@@ -826,7 +965,7 @@
                             </div>
 
                             <!-- Contenido Central -->
-                            <div class="relative z-10 space-y-2 my-auto py-1">
+                            <div class="relative z-10 space-y-2 my-auto py-0.5">
                                 <div id="story-grid-container" class="grid grid-cols-2 gap-1.5 num-tabular">
                                     <!-- Merval USD -->
                                     <div class="bg-[#1E1E22]/90 p-2 rounded-lg border border-[#2E2E34] flex flex-col justify-between" id="story-card-merval-usd">
@@ -934,6 +1073,18 @@
                                     </div>
                                 </div>
 
+                                <!-- Bloque MAV PyME en Story (Opcional) -->
+                                <div id="story-box-mav" class="hidden bg-[#1E1E22]/95 border border-[#38BDF8]/30 p-2 rounded-lg num-tabular">
+                                    <div class="flex justify-between items-center border-b border-[#2C2C32] pb-1 mb-1">
+                                        <span class="text-[8px] font-bold text-[#38BDF8] uppercase tracking-wider flex items-center gap-1">
+                                            <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                                            Tasas Descuento Cheques MAV
+                                        </span>
+                                        <span id="story-mav-fecha" class="text-[7px] font-mono text-[#A1A1AA]">TNA Pond.</span>
+                                    </div>
+                                    <div id="story-mav-rows" class="grid grid-cols-2 gap-x-2.5 gap-y-0.5 text-[7.5px]"></div>
+                                </div>
+
                                 <!-- Mini Tablas Top 3 en Story -->
                                 <div class="grid grid-cols-2 gap-1.5 num-tabular">
                                     <div id="story-box-ganadores" class="bg-[#1E1E22]/90 border border-[#4ADE80]/25 p-2 rounded-lg">
@@ -1013,12 +1164,13 @@
         </div>
     </div>
 
-    <!-- JavaScript Completo: Navegación SPA, Noticias AR/WallStreet Anti-Clickbait & Google Sheets -->
+    <!-- JavaScript Completo: Navegación SPA, MAV PyME, Noticias AR/WallStreet & Google Sheets -->
     <script>
         const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTfJzgtIuaz2put1UG91FrHNn_NaN3wyt3FUK0viveHJyjZ_RCOUMtfnVwC9A3G-7sGai95izoGw7OM/pub?output=csv";
         const DEFAULT_SUBAS_URL = "https://docs.google.com/spreadsheets/d/1sKBDfvagjOyfXWCEnYDSuup3KR8jgpnXIN6iYJybs68/export?format=csv&gid=454584979";
         const DEFAULT_BAJAS_URL = "https://docs.google.com/spreadsheets/d/1sKBDfvagjOyfXWCEnYDSuup3KR8jgpnXIN6iYJybs68/export?format=csv&gid=205860665";
         const DEFAULT_TICKERS_URL = "https://docs.google.com/spreadsheets/d/1sKBDfvagjOyfXWCEnYDSuup3KR8jgpnXIN6iYJybs68/export?format=csv&gid=1534713781";
+        const DEFAULT_MAV_URL = "https://docs.google.com/spreadsheets/d/1sKBDfvagjOyfXWCEnYDSuup3KR8jgpnXIN6iYJybs68/export?format=csv&gid=1910812546";
 
         const safeGetStorage = (key, fallback) => {
             try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
@@ -1030,7 +1182,7 @@
         // ============================================================
         // SISTEMA DE NAVEGACIÓN POR PESTAÑAS (SECCIONES SEPARADAS)
         // ============================================================
-        const SECCIONES_VALIDAS = ['monitor', 'fundamentales', 'noticias', 'historias'];
+        const SECCIONES_VALIDAS = ['monitor', 'fundamentales', 'pyme', 'noticias', 'historias'];
         let seccionActiva = 'monitor';
 
         function cambiarSeccion(nombreSeccion, actualizarHash = true) {
@@ -1073,6 +1225,174 @@
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // DATOS Y RENDERIZADO MAV PYME (HOJA MAV_PYME gid=1910812546)
+        // ============================================================
+        let mavData = {
+            fecha: "2026-12-14",
+            general: [
+                { segmento: "No Garantizado", instrumento: "PAGARE", moneda: "ARS", subastas: 9, monto: 15300348729, tna: 31.55, ppv: 30 },
+                { segmento: "No Garantizado", instrumento: "ECHEQ", moneda: "ARS", subastas: 48, monto: 4743212227, tna: 31.51, ppv: 35 },
+                { segmento: "Avalado", instrumento: "ECHEQ", moneda: "ARS", subastas: 40, monto: 1620580145, tna: 26.26, ppv: 83 },
+                { segmento: "No Garantizado", instrumento: "FCE", moneda: "ARS", subastas: 2, monto: 189949403, tna: 31.00, ppv: 36 },
+                { segmento: "Garantizado", instrumento: "ECHEQ", moneda: "ARS", subastas: 1, monto: 30000000, tna: 33.00, ppv: 99 },
+                { segmento: "No Garantizado", instrumento: "PAGARE", moneda: "USD", subastas: 1, monto: 1200000, tna: 3.75, ppv: 44 }
+            ],
+            tramosEcheq: [
+                { segmento: "Avalado", tramo: "0-30d", subastas: 4, monto: 63102539, tna: 25.17, ppv: 25 },
+                { segmento: "Avalado", tramo: "31-60d", subastas: 9, monto: 154302931, tna: 25.04, ppv: 51 },
+                { segmento: "Avalado", tramo: "61-90d", subastas: 16, monto: 967097000, tna: 26.29, ppv: 76 },
+                { segmento: "Avalado", tramo: "91-120d", subastas: 7, monto: 235477828, tna: 24.47, ppv: 104 },
+                { segmento: "Avalado", tramo: "121-180d", subastas: 4, monto: 200599847, tna: 29.50, ppv: 135 },
+                { segmento: "No Garantizado", tramo: "0-30d", subastas: 19, monto: 2606115274, tna: 30.30, ppv: 15 },
+                { segmento: "No Garantizado", tramo: "31-60d", subastas: 18, monto: 1215239589, tna: 32.86, ppv: 40 },
+                { segmento: "No Garantizado", tramo: "61-90d", subastas: 5, monto: 444587587, tna: 31.99, ppv: 72 },
+                { segmento: "No Garantizado", tramo: "91-120d", subastas: 6, monto: 477269777, tna: 34.25, ppv: 96 },
+                { segmento: "Garantizado", tramo: "91-120d", subastas: 1, monto: 30000000, tna: 33.00, ppv: 99 }
+            ]
+        };
+
+        function formatearMontoCorto(monto, moneda = "ARS") {
+            const pref = moneda === "USD" ? "U$D " : "$";
+            if (monto >= 1e9) return `${pref}${(monto / 1e9).toFixed(2).replace('.', ',')}B`;
+            if (monto >= 1e6) return `${pref}${Math.round(monto / 1e6).toLocaleString('es-AR')}M`;
+            return `${pref}${Math.round(monto).toLocaleString('es-AR')}`;
+        }
+
+        function procesarCSVMAV(text) {
+            const rows = parseCSV(text);
+            if (rows.length < 2) return;
+
+            const nuevosGeneral = [];
+            const nuevosTramos = [];
+            let fechaDetectada = "";
+
+            for (let i = 1; i < rows.length; i++) {
+                const c = rows[i];
+                if (c.length < 8) continue;
+                const tipo = (c[0] || "").trim().toUpperCase();
+                if (!fechaDetectada && c[1]) fechaDetectada = c[1].trim();
+
+                const segmento = (c[2] || "").trim();
+                const instrOTramo = (c[3] || "").trim();
+                const moneda = (c[4] || "ARS").trim();
+                const subastas = parseInt(c[5], 10) || 0;
+                const monto = parseFlexibleNumber(c[6]) || 0;
+                const tna = parseFlexibleNumber(c[7]) || 0;
+                const ppv = parseFlexibleNumber(c[8]) || 0;
+
+                if (tipo === "GENERAL") {
+                    nuevosGeneral.push({ segmento, instrumento: instrOTramo, moneda, subastas, monto, tna, ppv });
+                } else if (tipo === "TRAMO_ECHEQ_ARS") {
+                    nuevosTramos.push({ segmento, tramo: instrOTramo, subastas, monto, tna, ppv });
+                }
+            }
+
+            if (nuevosGeneral.length > 0) mavData.general = nuevosGeneral;
+            if (nuevosTramos.length > 0) mavData.tramosEcheq = nuevosTramos;
+            if (fechaDetectada) mavData.fecha = fechaDetectada;
+        }
+
+        function renderizarSeccionMAV() {
+            const badgeFecha = document.getElementById('badge-mav-fecha');
+            if (badgeFecha) badgeFecha.innerText = `Rueda MAV · ${mavData.fecha}`;
+
+            // KPIs
+            const genARS = mavData.general.filter(g => g.moneda === "ARS");
+            const volTotalARS = genARS.reduce((acc, g) => acc + g.monto, 0);
+            const opsTotalARS = genARS.reduce((acc, g) => acc + g.subastas, 0);
+
+            document.getElementById('mav-kpi-volumen-ars').innerText = formatearMontoCorto(volTotalARS, "ARS");
+            document.getElementById('mav-kpi-ops').innerText = `${opsTotalARS} subastas negociadas en pesos`;
+
+            const avaladoEcheq = genARS.find(g => g.segmento === "Avalado" && g.instrumento === "ECHEQ");
+            if (avaladoEcheq) {
+                document.getElementById('mav-kpi-avalado-tna').innerText = `${fmtNum(avaladoEcheq.tna, 2)}%`;
+                document.getElementById('mav-kpi-avalado-ppv').innerText = `Plazo prom: ${avaladoEcheq.ppv} días · ${formatearMontoCorto(avaladoEcheq.monto)}`;
+            }
+
+            const noGarEcheq = genARS.find(g => g.segmento === "No Garantizado" && g.instrumento === "ECHEQ");
+            if (noGarEcheq) {
+                document.getElementById('mav-kpi-nogar-tna').innerText = `${fmtNum(noGarEcheq.tna, 2)}%`;
+                document.getElementById('mav-kpi-nogar-ppv').innerText = `Plazo prom: ${noGarEcheq.ppv} días · ${formatearMontoCorto(noGarEcheq.monto)}`;
+            }
+
+            const pagareARS = genARS.find(g => g.instrumento === "PAGARE");
+            const pagareUSD = mavData.general.find(g => g.moneda === "USD" && g.instrumento === "PAGARE");
+            if (pagareARS) {
+                document.getElementById('mav-kpi-pagare-tna').innerHTML = `${fmtNum(pagareARS.tna, 2)}% <span class="text-xs font-normal text-cubo-muted">ARS</span>`;
+            }
+            if (pagareUSD) {
+                document.getElementById('mav-kpi-pagare-usd').innerText = `En USD: ${fmtNum(pagareUSD.tna, 2)}% TNA (${pagareUSD.ppv} d)`;
+            }
+
+            // Filtro de segmento
+            const filtroSeg = document.getElementById('select-mav-segmento')?.value || "ALL";
+
+            // Tabla Tramos ECHEQ ARS
+            const tbodyTramos = document.getElementById('tabla-mav-tramos');
+            if (tbodyTramos) {
+                const listaTramos = filtroSeg === "ALL"
+                    ? mavData.tramosEcheq
+                    : mavData.tramosEcheq.filter(t => t.segmento === filtroSeg);
+
+                tbodyTramos.innerHTML = listaTramos.map(t => {
+                    const badgeColor = t.segmento === "Avalado"
+                        ? "bg-cubo-green/10 text-cubo-green border-cubo-green/25"
+                        : "bg-cubo-sky/10 text-cubo-sky border-cubo-sky/25";
+                    return `
+                        <tr class="hover:bg-cubo-elevated/50 transition">
+                            <td class="py-2.5 px-3.5"><span class="text-[10px] font-medium px-2 py-0.5 rounded border ${badgeColor}">${t.segmento}</span></td>
+                            <td class="py-2.5 px-3.5 font-mono font-semibold text-white">${t.tramo}</td>
+                            <td class="py-2.5 px-3.5 text-right text-cubo-muted">${t.ppv} d</td>
+                            <td class="py-2.5 px-3.5 text-right text-cubo-muted">${t.subastas}</td>
+                            <td class="py-2.5 px-3.5 text-right font-medium text-white">${formatearMontoCorto(t.monto, "ARS")}</td>
+                            <td class="py-2.5 px-3.5 text-right font-bold text-cubo-green">${fmtNum(t.tna, 2)}%</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            // Tabla General
+            const tbodyGen = document.getElementById('tabla-mav-general');
+            if (tbodyGen) {
+                const listaGen = filtroSeg === "ALL"
+                    ? mavData.general
+                    : mavData.general.filter(g => g.segmento === filtroSeg);
+
+                tbodyGen.innerHTML = listaGen.map(g => `
+                    <tr class="hover:bg-cubo-elevated/50 transition">
+                        <td class="py-2.5 px-3">
+                            <div class="font-semibold text-white">${g.instrumento}</div>
+                            <div class="text-[10px] text-cubo-muted">${g.segmento} · ${g.ppv}d</div>
+                        </td>
+                        <td class="py-2.5 px-3 text-center font-mono text-[10px] text-cubo-sky">${g.moneda}</td>
+                        <td class="py-2.5 px-3 text-right font-medium text-white">${formatearMontoCorto(g.monto, g.moneda)}</td>
+                        <td class="py-2.5 px-3 text-right font-bold text-cubo-green">${fmtNum(g.tna, 2)}%</td>
+                    </tr>
+                `).join('');
+            }
+
+            // Actualizar tarjeta MAV en el Generador de Historias 9:16
+            const storyFecha = document.getElementById('story-mav-fecha');
+            if (storyFecha) storyFecha.innerText = `${mavData.fecha} · TNA`;
+
+            const storyRows = document.getElementById('story-mav-rows');
+            if (storyRows) {
+                const tramosDestacados = [
+                    mavData.tramosEcheq.find(t => t.segmento === "Avalado" && t.tramo === "31-60d"),
+                    mavData.tramosEcheq.find(t => t.segmento === "Avalado" && t.tramo === "61-90d"),
+                    mavData.tramosEcheq.find(t => t.segmento === "No Garantizado" && t.tramo === "0-30d"),
+                    mavData.tramosEcheq.find(t => t.segmento === "No Garantizado" && t.tramo === "31-60d")
+                ].filter(Boolean);
+
+                storyRows.innerHTML = tramosDestacados.map(t => {
+                    const labelCorto = t.segmento === "Avalado" ? `SGR ${t.tramo}` : `NoGar ${t.tramo}`;
+                    return `<div class="flex justify-between items-center"><span class="text-[#A1A1AA]">${labelCorto}</span><span class="font-bold text-[#4ADE80]">${fmtNum(t.tna, 1)}%</span></div>`;
+                }).join('');
+            }
         }
 
         // ============================================================
@@ -1379,6 +1699,7 @@
             renderizarTablasYStory();
             actualizarVisibilidadActivos();
             inicializarSeccionFundamentales();
+            renderizarSeccionMAV();
 
             const hashInicial = (window.location.hash || '').replace('#', '').toLowerCase();
             if (SECCIONES_VALIDAS.includes(hashInicial)) {
@@ -1398,6 +1719,7 @@
             document.getElementById('cfg-subas-url').value = safeGetStorage('cubo_subas_csv_url', DEFAULT_SUBAS_URL);
             document.getElementById('cfg-bajas-url').value = safeGetStorage('cubo_bajas_csv_url', DEFAULT_BAJAS_URL);
             document.getElementById('cfg-tickers-url').value = safeGetStorage('cubo_tickers_csv_url', DEFAULT_TICKERS_URL);
+            document.getElementById('cfg-mav-url').value = safeGetStorage('cubo_mav_csv_url', DEFAULT_MAV_URL);
             document.getElementById('cfg-fmp-key').value = safeGetStorage('cubo_fmp_api_key', '');
         }
 
@@ -1417,6 +1739,7 @@
             safeSetStorage('cubo_subas_csv_url', normalizarGoogleSheetURL(document.getElementById('cfg-subas-url').value, '454584979'));
             safeSetStorage('cubo_bajas_csv_url', normalizarGoogleSheetURL(document.getElementById('cfg-bajas-url').value, '205860665'));
             safeSetStorage('cubo_tickers_csv_url', normalizarGoogleSheetURL(document.getElementById('cfg-tickers-url').value, '1534713781'));
+            safeSetStorage('cubo_mav_csv_url', normalizarGoogleSheetURL(document.getElementById('cfg-mav-url').value, '1910812546'));
             safeSetStorage('cubo_fmp_api_key', document.getElementById('cfg-fmp-key').value.trim());
 
             toggleConfigPanel();
@@ -1449,6 +1772,7 @@
             const urlSubas = normalizarGoogleSheetURL(safeGetStorage('cubo_subas_csv_url', DEFAULT_SUBAS_URL), '454584979');
             const urlBajas = normalizarGoogleSheetURL(safeGetStorage('cubo_bajas_csv_url', DEFAULT_BAJAS_URL), '205860665');
             const urlTickers = normalizarGoogleSheetURL(safeGetStorage('cubo_tickers_csv_url', DEFAULT_TICKERS_URL), '1534713781');
+            const urlMav = normalizarGoogleSheetURL(safeGetStorage('cubo_mav_csv_url', DEFAULT_MAV_URL), '1910812546');
 
             const badge = document.getElementById('badge-estado');
             const iconSync = document.getElementById('icon-sync');
@@ -1458,11 +1782,12 @@
             badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-cubo-sky animate-ping"></span> Sincronizando...`;
 
             try {
-                const [resDatos, resSubas, resBajas, resTickers] = await Promise.allSettled([
+                const [resDatos, resSubas, resBajas, resTickers, resMav] = await Promise.allSettled([
                     fetch(urlDatos, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()),
                     fetch(urlSubas, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()),
                     fetch(urlBajas, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()),
-                    fetch(urlTickers, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject())
+                    fetch(urlTickers, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()),
+                    fetch(urlMav, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject())
                 ]);
 
                 if (resDatos.status === 'fulfilled') {
@@ -1487,6 +1812,11 @@
 
                 if (resTickers.status === 'fulfilled') {
                     sincronizarListaTickersCSV(resTickers.value);
+                }
+
+                if (resMav.status === 'fulfilled') {
+                    procesarCSVMAV(resMav.value);
+                    renderizarSeccionMAV();
                 }
 
                 await enriquecerConAPIExternaOpcional();
@@ -1710,6 +2040,7 @@
 
             document.getElementById('story-box-ganadores').classList.toggle('hidden', !document.getElementById('chk-story-ganadores').checked);
             document.getElementById('story-box-perdedores').classList.toggle('hidden', !document.getElementById('chk-story-perdedores').checked);
+            document.getElementById('story-box-mav').classList.toggle('hidden', !document.getElementById('chk-story-mav').checked);
         }
 
         function actualizarTextoIdea() {
