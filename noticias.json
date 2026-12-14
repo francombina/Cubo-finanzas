@@ -1,25 +1,25 @@
 {
-    "fecha": "12/12/2026 23:40 hs",
+    "fecha": "13/12/2026 23:24 hs",
     "noticias": [
         {
-            "titulo": "Dólar blue hoy: a cuánto cotiza este sábado 12 de diciembre con el MEP y el CCL",
+            "titulo": "Dólar blue hoy: a cuánto cotiza este domingo 13 de diciembre con el MEP y el CCL",
             "descripcion": "Dólar & BCRA • Fuente: El Cronista"
         },
         {
-            "titulo": "La oportunidad para invertir y ganar ante posible recompra de bonos",
-            "descripcion": "Mercados Locales • Fuente: iProfesional"
+            "titulo": "El mercado pone en precios la carrera electoral: ¿hay un punto de entrada para los bonos en dólares?",
+            "descripcion": "Mercados Locales • Fuente: El Cronista"
         },
         {
-            "titulo": "El FMI cierra su programa con Egipto, pero alerta sobre la elevada deuda y peso del Estado",
+            "titulo": "Posible cepo, dólar y deuda: la visión de un ex funcionario del FMI para que la Argentina preserve el cambio de rumbo que inició Milei",
             "descripcion": "Macro & Finanzas • Fuente: Infobae"
         },
         {
-            "titulo": "El Bitcoin cae más de 3% en la semana y perfora los u$s47.000, arrastrado por las tecnológicas y la Fed",
-            "descripcion": "Wall Street • Fuente: Ambito"
+            "titulo": "Dónde invertir en 2027: SURA Investments apuesta por el S&P 500 y la deuda de América Latina",
+            "descripcion": "Wall Street • Fuente: Bloomberg Línea"
         },
         {
-            "titulo": "El tren, la gran grieta de Vaca Muerta",
-            "descripcion": "Energía & Cripto • Fuente: Ambito"
+            "titulo": "La nueva ofensiva de YPF: socios estadounidenses y una apuesta por los data centers",
+            "descripcion": "Energía & Cripto • Fuente: El Cronista"
         }
     ]
 }
