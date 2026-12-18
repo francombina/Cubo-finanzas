@@ -1,25 +1,25 @@
 {
-    "fecha": "17/12/2026 14:09 hs",
+    "fecha": "18/12/2026 13:40 hs",
     "noticias": [
         {
-            "titulo": "Dólar hoy: a cuánto cerró este miércoles 16 de diciembre",
+            "titulo": "Dólar: ingresaron u$s845 millones del FMI y las reservas tocaron máximos desde 2019",
             "descripcion": "Dólar & BCRA • Fuente: Ambito"
         },
         {
-            "titulo": "Los bonos en dólares se dispararon y el riesgo país perforó los 900 puntos tras el respaldo financiero de EEUU",
+            "titulo": "El riesgo país rebota cerca de los 820 puntos y los bonos en dólares operan mixtos",
             "descripcion": "Mercados Locales • Fuente: Ambito"
         },
         {
-            "titulo": "El FMI reclamó la actualización del IPC y una ley para fortalecer la independencia del Indec",
-            "descripcion": "Macro & Finanzas • Fuente: La Nación"
+            "titulo": "El FMI renovó su reclamo para que se actualice la forma de medir la inflación: qué respondió el Gobierno",
+            "descripcion": "Macro & Finanzas • Fuente: Infobae"
         },
         {
-            "titulo": "Gigante nuclear en oferta: Wall Street ve más de 70% de potencial en esta acción clave",
-            "descripcion": "Wall Street • Fuente: El Cronista"
+            "titulo": "Las bolsas de Europa y Asia operan al alza, mientras Wall Street anticipa una rueda negativa",
+            "descripcion": "Wall Street • Fuente: Ambito"
         },
         {
-            "titulo": "Oro: los inversores retiraron u$s1.600 millones de los ETF y pusieron fin a cuatro meses de compras",
-            "descripcion": "Energía & Cripto • Fuente: Ambito"
+            "titulo": "YPF proyecta una inversión de US$76.000 millones en GNL y Horacio Marín revela una apuesta de Wall Street por la petrolera",
+            "descripcion": "Energía & Cripto • Fuente: Bloomberg Línea"
         }
     ]
 }
