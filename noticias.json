@@ -1,12 +1,24 @@
 {
-    "fecha": "20/12/2026 13:01 hs",
+    "fecha": "21/12/2026 17:09 hs",
     "noticias": [
         {
-            "titulo": "Dólar blue hoy: a cuánto opera este sábado 19 de diciembre",
+            "titulo": "El BCRA confirmó la ejecución de casi u$s1.800 millones del swap con China para pagar deuda en enero",
             "descripcion": "Dólar & BCRA • Fuente: Ambito"
         },
         {
-            "titulo": "La pelea por el recurso “menos renovable” de Vaca Muerta empieza a preocupar a las petroleras",
+            "titulo": "El riesgo país perfora los 800 puntos básicos ante una nueva suba de los bonos en dólares",
+            "descripcion": "Mercados Locales • Fuente: Ambito"
+        },
+        {
+            "titulo": "Según un Nobel de economía y un execonomista jefe del FMI, la IA aún no se ve en la productividad y puede provocar una recesión global",
+            "descripcion": "Macro & Finanzas • Fuente: Infobae"
+        },
+        {
+            "titulo": "“Colapsaron”: los múltiplos de Wall Street se alejan de la burbuja, pero tres riesgos amenazan 2027",
+            "descripcion": "Wall Street • Fuente: El Cronista"
+        },
+        {
+            "titulo": "La ventaja que Estados Unidos busca en Vaca Muerta y lo que le falta a la Argentina para ofrecérsela",
             "descripcion": "Energía & Cripto • Fuente: El Cronista"
         }
     ]
