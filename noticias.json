@@ -1,25 +1,25 @@
 {
-    "fecha": "22/12/2026 14:54 hs",
+    "fecha": "23/12/2026 14:48 hs",
     "noticias": [
         {
-            "titulo": "Dólar hoy: a cuánto cerró este lunes 21 de diciembre",
+            "titulo": "El BCRA desaceleró la compra de dólares y las reservas bajaron por primera vez en 12 jornadas",
             "descripcion": "Dólar & BCRA • Fuente: Ambito"
         },
         {
-            "titulo": "Cartera \"antielecciones\": qué bonos y Cedears recomienda la city para blindar las inversiones en 2027",
-            "descripcion": "Mercados Locales • Fuente: Ambito"
+            "titulo": "Bonos a tasa fija se disparan tras el IPC: qué anticipa el rally y y dónde ven oportunidades los analistas",
+            "descripcion": "Mercados Locales • Fuente: El Cronista"
         },
         {
-            "titulo": "FMI presta 2.000 millones de dólares a Senegal en plena crisis de deuda y tensión política",
+            "titulo": "Jefe de Parlamento senegalés critica el coste del préstamo del FMI sobre la población",
             "descripcion": "Macro & Finanzas • Fuente: Infobae"
         },
         {
-            "titulo": "Bonos y acciones caen en sintonía con un Wall Street golpeado por la IA",
-            "descripcion": "Wall Street • Fuente: El Cronista"
+            "titulo": "Diálogos de Wall Street: ¿peligra el rally de Navidad por la ofensiva contra los chips y una Fed más agresiva?",
+            "descripcion": "Wall Street • Fuente: Ambito"
         },
         {
-            "titulo": "Vaca Muerta, la carta de Bessent para defender el swap con la Argentina",
-            "descripcion": "Energía & Cripto • Fuente: El Cronista"
+            "titulo": "Bitcoin modera su avance y cotiza a u$s46.000 tras el hallazgo de Anthropic sobre la computación cuántica",
+            "descripcion": "Energía & Cripto • Fuente: Ambito"
         }
     ]
 }
