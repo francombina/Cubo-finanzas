@@ -1,25 +1,21 @@
 {
-    "fecha": "23/12/2026 14:48 hs",
+    "fecha": "24/12/2026 14:37 hs",
     "noticias": [
         {
-            "titulo": "El BCRA desaceleró la compra de dólares y las reservas bajaron por primera vez en 12 jornadas",
+            "titulo": "El BCRA dispuso asueto para bancos y entidades financieras el 31 de diciembre",
             "descripcion": "Dólar & BCRA • Fuente: Ambito"
         },
         {
-            "titulo": "Bonos a tasa fija se disparan tras el IPC: qué anticipa el rally y y dónde ven oportunidades los analistas",
-            "descripcion": "Mercados Locales • Fuente: El Cronista"
+            "titulo": "Los ADRs operan dispares en la víspera navideña y el riesgo país se acerca a los 800 puntos",
+            "descripcion": "Mercados Locales • Fuente: Ambito"
         },
         {
-            "titulo": "Jefe de Parlamento senegalés critica el coste del préstamo del FMI sobre la población",
+            "titulo": "Senegal suma 3 préstamos de FMI, BM y BAD en menos de una semana en plena crisis de deuda",
             "descripcion": "Macro & Finanzas • Fuente: Infobae"
         },
         {
-            "titulo": "Diálogos de Wall Street: ¿peligra el rally de Navidad por la ofensiva contra los chips y una Fed más agresiva?",
-            "descripcion": "Wall Street • Fuente: Ambito"
-        },
-        {
-            "titulo": "Bitcoin modera su avance y cotiza a u$s46.000 tras el hallazgo de Anthropic sobre la computación cuántica",
-            "descripcion": "Energía & Cripto • Fuente: Ambito"
+            "titulo": "El 92% que preocupa a Milei: dos gigantes de Wall Street ponen la lupa sobre los motores apagados de la economía",
+            "descripcion": "Wall Street • Fuente: El Cronista"
         }
     ]
 }
