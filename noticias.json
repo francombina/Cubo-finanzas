@@ -1,21 +1,25 @@
 {
-    "fecha": "24/12/2026 14:37 hs",
+    "fecha": "25/12/2026 14:34 hs",
     "noticias": [
         {
-            "titulo": "El BCRA dispuso asueto para bancos y entidades financieras el 31 de diciembre",
-            "descripcion": "Dólar & BCRA • Fuente: Ambito"
+            "titulo": "Dólar blue hoy: a cuánto cotiza este viernes 25 de diciembre con el MEP y el CCL",
+            "descripcion": "Dólar & BCRA • Fuente: El Cronista"
         },
         {
-            "titulo": "Los ADRs operan dispares en la víspera navideña y el riesgo país se acerca a los 800 puntos",
-            "descripcion": "Mercados Locales • Fuente: Ambito"
+            "titulo": "Los dos bonos que pueden dejar fuertes ganancias por jugada de Caputo",
+            "descripcion": "Mercados Locales • Fuente: iProfesional"
         },
         {
-            "titulo": "Senegal suma 3 préstamos de FMI, BM y BAD en menos de una semana en plena crisis de deuda",
+            "titulo": "Colombia no registra deuda vigente con el FMI, pero negocia una línea de financiamiento de USD 15.000 millones",
             "descripcion": "Macro & Finanzas • Fuente: Infobae"
         },
         {
-            "titulo": "El 92% que preocupa a Milei: dos gigantes de Wall Street ponen la lupa sobre los motores apagados de la economía",
+            "titulo": "El oro se desplomó, pero Wall Street espera la revancha: cuánto puede subir en 2027",
             "descripcion": "Wall Street • Fuente: El Cronista"
+        },
+        {
+            "titulo": "Bitcoin avanza y roza los u$s50.000, mientras el mercado cripto extiende el rebote navideño",
+            "descripcion": "Energía & Cripto • Fuente: Ambito"
         }
     ]
 }
